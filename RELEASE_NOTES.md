@@ -14,4 +14,9 @@
 - 调研开源生态，无同类项目，确认方向可行
 - 拉取参考项目 imu_x_fusion（ESKF 融合算法）
 - 分析 Basketball-Shot-Classification（手腕 IMU 投篮分类 94.5%）
-- 创建 README.md 和 CHANGELOG.md
+- 创建 README.md 和 RELEASE_NOTES.md
+- 新增 KineticCore Gesture 模块（手势识别引擎：画圈/画叉/数字 1-4）
+- 新增 KineticVision Detection 模块（球类检测、场地检测、场线识别、球体跟踪）
+- 新增各模块职责详解（大纲.md 第二部分）
+- `_references/imu_x_fusion` 从子模块转为普通目录
+- CHANGELOG.md 重命名为 RELEASE_NOTES.md

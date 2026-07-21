@@ -7,9 +7,9 @@ Apple Watch + iPhone 协同运动分析与 3D 动作重建。
 ```
 Kinetic/
 ├── SDKs/                   独立可复用 SDK (SPM Package)
-│   ├── KineticCore/        共享基础层：数据模型、数学工具、滤波算法
+│   ├── KineticCore/        共享基础层：数据模型、数学工具、滤波算法、手势识别
 │   ├── KineticWatch/       watchOS：手腕 IMU 数据采集
-│   ├── KineticVision/      iOS：视频身体姿态追踪
+│   ├── KineticVision/      iOS：视频身体姿态追踪 + 球类/场地检测
 │   ├── KineticFusion/      iOS：Watch + Vision 传感器融合
 │   └── KineticRender/      iOS：3D 可视化渲染
 ├── Apps/                   SDK 宿主 App
