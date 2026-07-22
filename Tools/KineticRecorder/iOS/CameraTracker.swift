@@ -123,9 +123,19 @@ extension CameraTracker: ARSessionDelegate {
     private func convertJoint(_ name: String) -> JointName {
         switch name {
         case "head_joint": return .head
-        case "neck_1_joint": return .neck
-        case "spine_3_joint": return .spine
+        case "neck_1_joint": return .neck1
+        case "neck_2_joint": return .neck2
+        case "neck_3_joint": return .neck3
+        case "neck_4_joint": return .neck4
+        case "spine_1_joint": return .spine1
+        case "spine_2_joint": return .spine2
+        case "spine_3_joint": return .spine3
+        case "spine_4_joint": return .spine4
+        case "spine_5_joint": return .spine5
+        case "spine_6_joint": return .spine6
+        case "spine_7_joint": return .spine7
         case "root": return .root
+        case "hips_joint": return .hips
         case "left_shoulder_1_joint": return .leftShoulder
         case "left_arm_joint": return .leftElbow
         case "left_forearm_joint": return .leftWrist
@@ -137,10 +147,29 @@ extension CameraTracker: ARSessionDelegate {
         case "left_upLeg_joint": return .leftHip
         case "left_leg_joint": return .leftKnee
         case "left_foot_joint": return .leftFoot
+        case "left_toes_joint": return .leftToes
+        case "left_toesEnd_joint": return .leftToes
         case "right_upLeg_joint": return .rightHip
         case "right_leg_joint": return .rightKnee
         case "right_foot_joint": return .rightFoot
-        default: return .head
+        case "right_toes_joint": return .rightToes
+        case "right_toesEnd_joint": return .rightToes
+        case "nose_joint": return .nose
+        case "jaw_joint": return .jaw
+        case "chin_joint": return .chin
+        case "left_eye_joint", "left_eyeball_joint": return .leftEye
+        case "right_eye_joint", "right_eyeball_joint": return .rightEye
+        case name where name.hasPrefix("left_handThumb"): return .leftThumb
+        case name where name.hasPrefix("left_handIndex"): return .leftIndex
+        case name where name.hasPrefix("left_handMid"): return .leftMid
+        case name where name.hasPrefix("left_handRing"): return .leftRing
+        case name where name.hasPrefix("left_handPinky"): return .leftPinky
+        case name where name.hasPrefix("right_handThumb"): return .rightThumb
+        case name where name.hasPrefix("right_handIndex"): return .rightIndex
+        case name where name.hasPrefix("right_handMid"): return .rightMid
+        case name where name.hasPrefix("right_handRing"): return .rightRing
+        case name where name.hasPrefix("right_handPinky"): return .rightPinky
+        default: return .unknown
         }
     }
 }

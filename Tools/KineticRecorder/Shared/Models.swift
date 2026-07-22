@@ -38,26 +38,18 @@ struct WristMotionData: Codable {
 // MARK: - Vision Body Tracking Data
 
 enum JointName: String, Codable, CaseIterable {
-    case head
-    case neck
-    case spine
-    case root
-    case leftShoulder
-    case leftElbow
-    case leftWrist
-    case leftHand
-    case rightShoulder
-    case rightElbow
-    case rightWrist
-    case rightHand
-    case leftHip
-    case leftKnee
-    case leftAnkle
-    case leftFoot
-    case rightHip
-    case rightKnee
-    case rightAnkle
-    case rightFoot
+    case head, neck, spine, root, hips
+    case leftShoulder, leftElbow, leftWrist, leftHand
+    case rightShoulder, rightElbow, rightWrist, rightHand
+    case leftHip, leftKnee, leftAnkle, leftFoot
+    case rightHip, rightKnee, rightAnkle, rightFoot
+    case leftEye, rightEye, nose, jaw, chin
+    case leftToes, rightToes
+    case leftThumb, leftIndex, leftMid, leftRing, leftPinky
+    case rightThumb, rightIndex, rightMid, rightRing, rightPinky
+    case spine1, spine2, spine3, spine4, spine5, spine6, spine7
+    case neck1, neck2, neck3, neck4
+    case unknown
 }
 
 struct JointPosition: Codable {
