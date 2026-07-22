@@ -110,8 +110,11 @@ extension CameraTracker: ARSessionDelegate {
     private func updateBody(anchor: ARBodyAnchor) {
         let skeleton = anchor.skeleton
         let timestamp = CACurrentMediaTime()
-        let def = skeleton.definition
         let jointNames = skeleton.definition.jointNames
+
+        if frames.isEmpty {
+            print("ARKit joint names: \(jointNames)")
+        }
 
         var joints: [JointPosition] = []
         for i in 0..<jointNames.count {
@@ -132,24 +135,24 @@ extension CameraTracker: ARSessionDelegate {
 
     private func convertJoint(_ name: String) -> JointName {
         switch name {
-        case ARSkeleton.JointName.head.rawValue: return .head
-        case ARSkeleton.JointName.neck.rawValue: return .neck
-        case ARSkeleton.JointName.spine.rawValue: return .spine
-        case ARSkeleton.JointName.root.rawValue: return .root
-        case ARSkeleton.JointName.leftShoulder.rawValue: return .leftShoulder
-        case ARSkeleton.JointName.leftArm.rawValue: return .leftElbow
-        case ARSkeleton.JointName.leftForearm.rawValue: return .leftWrist
-        case ARSkeleton.JointName.leftHand.rawValue: return .leftHand
-        case ARSkeleton.JointName.rightShoulder.rawValue: return .rightShoulder
-        case ARSkeleton.JointName.rightArm.rawValue: return .rightElbow
-        case ARSkeleton.JointName.rightForearm.rawValue: return .rightWrist
-        case ARSkeleton.JointName.rightHand.rawValue: return .rightHand
-        case ARSkeleton.JointName.leftHip.rawValue: return .leftHip
-        case ARSkeleton.JointName.leftLeg.rawValue: return .leftKnee
-        case ARSkeleton.JointName.leftFoot.rawValue: return .leftFoot
-        case ARSkeleton.JointName.rightHip.rawValue: return .rightHip
-        case ARSkeleton.JointName.rightLeg.rawValue: return .rightKnee
-        case ARSkeleton.JointName.rightFoot.rawValue: return .rightFoot
+        case "head": return .head
+        case "neck": return .neck
+        case "spine": return .spine
+        case "root": return .root
+        case "left_shoulder": return .leftShoulder
+        case "left_arm": return .leftElbow
+        case "left_forearm": return .leftWrist
+        case "left_hand": return .leftHand
+        case "right_shoulder": return .rightShoulder
+        case "right_arm": return .rightElbow
+        case "right_forearm": return .rightWrist
+        case "right_hand": return .rightHand
+        case "left_hip": return .leftHip
+        case "left_leg": return .leftKnee
+        case "left_foot": return .leftFoot
+        case "right_hip": return .rightHip
+        case "right_leg": return .rightKnee
+        case "right_foot": return .rightFoot
         default: return .head
         }
     }
@@ -161,45 +164,51 @@ extension CameraTracker {
     private func updateSkeletonNodes(anchor: ARBodyAnchor) {
         clearSkeleton()
         let skeleton = anchor.skeleton
-        let def = skeleton.definition
+        let jointNames = skeleton.definition.jointNames
 
-        func idx(_ name: ARSkeleton.JointName) -> Int { def.index(for: name) }
-
-        typealias J = ARSkeleton.JointName
-
-        let bones: [(J, J, UIColor)] = [
-            (.neck, .head, .systemYellow),
-            (.leftShoulder, .neck, .systemOrange), (.rightShoulder, .neck, .systemOrange),
-            (.leftShoulder, .leftArm, .systemGreen), (.leftArm, .leftForearm, .systemGreen), (.leftForearm, .leftHand, .systemGreen),
-            (.rightShoulder, .rightArm, .systemBlue), (.rightArm, .rightForearm, .systemBlue), (.rightForearm, .rightHand, .systemBlue),
-            (.leftShoulder, .leftHip, .systemPurple), (.rightShoulder, .rightHip, .systemPurple),
-            (.spine, .root, .systemPurple),
-            (.leftHip, .leftLeg, .systemRed), (.leftLeg, .leftFoot, .systemRed),
-            (.rightHip, .rightLeg, .systemTeal), (.rightLeg, .rightFoot, .systemTeal),
-        ]
-
-        let jointColors: [J: UIColor] = [
-            .head: .systemYellow, .neck: .systemYellow,
-            .leftShoulder: .systemOrange, .leftArm: .systemGreen, .leftForearm: .systemGreen, .leftHand: .systemGreen,
-            .rightShoulder: .systemOrange, .rightArm: .systemBlue, .rightForearm: .systemBlue, .rightHand: .systemBlue,
-            .root: .systemPurple, .spine: .systemPurple,
-            .leftHip: .systemPurple, .leftLeg: .systemRed, .leftFoot: .systemRed,
-            .rightHip: .systemPurple, .rightLeg: .systemTeal, .rightFoot: .systemTeal,
-        ]
-
-        func pos(_ joint: J) -> SIMD3<Float> {
-            let t = skeleton.jointModelTransforms[idx(joint)]
+        func idx(_ name: String) -> Int? { jointNames.firstIndex(of: name) }
+        func pos(_ name: String) -> SIMD3<Float>? {
+            guard let i = idx(name) else { return nil }
+            let t = skeleton.jointModelTransforms[i]
             return SIMD3(t.columns.3.x, t.columns.3.y, t.columns.3.z)
         }
 
-        for (from, to, color) in bones {
-            guard skeleton.isJointTracked(idx(from)), skeleton.isJointTracked(idx(to)) else { continue }
-            let a = pos(from), b = pos(to)
+        struct Bone { let from, to: String; let color: UIColor }
+        let bones: [Bone] = [
+            Bone(from: "neck", to: "head", color: .systemYellow),
+            Bone(from: "left_shoulder", to: "neck", color: .systemOrange),
+            Bone(from: "right_shoulder", to: "neck", color: .systemOrange),
+            Bone(from: "left_shoulder", to: "left_arm", color: .systemGreen),
+            Bone(from: "left_arm", to: "left_forearm", color: .systemGreen),
+            Bone(from: "left_forearm", to: "left_hand", color: .systemGreen),
+            Bone(from: "right_shoulder", to: "right_arm", color: .systemBlue),
+            Bone(from: "right_arm", to: "right_forearm", color: .systemBlue),
+            Bone(from: "right_forearm", to: "right_hand", color: .systemBlue),
+            Bone(from: "left_shoulder", to: "left_hip", color: .systemPurple),
+            Bone(from: "right_shoulder", to: "right_hip", color: .systemPurple),
+            Bone(from: "spine", to: "root", color: .systemPurple),
+            Bone(from: "left_hip", to: "left_leg", color: .systemRed),
+            Bone(from: "left_leg", to: "left_foot", color: .systemRed),
+            Bone(from: "right_hip", to: "right_leg", color: .systemTeal),
+            Bone(from: "right_leg", to: "right_foot", color: .systemTeal),
+        ]
+
+        let jointColors: [String: UIColor] = [
+            "head": .systemYellow, "neck": .systemYellow,
+            "left_shoulder": .systemOrange, "left_arm": .systemGreen, "left_forearm": .systemGreen, "left_hand": .systemGreen,
+            "right_shoulder": .systemOrange, "right_arm": .systemBlue, "right_forearm": .systemBlue, "right_hand": .systemBlue,
+            "root": .systemPurple, "spine": .systemPurple,
+            "left_hip": .systemPurple, "left_leg": .systemRed, "left_foot": .systemRed,
+            "right_hip": .systemPurple, "right_leg": .systemTeal, "right_foot": .systemTeal,
+        ]
+
+        for bone in bones {
+            guard let a = pos(bone.from), let b = pos(bone.to) else { continue }
             let mid = SCNVector3((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2)
             let length = simd_distance(a, b)
 
             let cylinder = SCNCylinder(radius: 0.008, height: CGFloat(length))
-            cylinder.firstMaterial?.diffuse.contents = color
+            cylinder.firstMaterial?.diffuse.contents = bone.color
             cylinder.firstMaterial?.isDoubleSided = true
 
             let node = SCNNode(geometry: cylinder)
@@ -210,11 +219,10 @@ extension CameraTracker {
             skeletonNodes.append(node)
         }
 
-        for name in jointColors.keys {
-            guard skeleton.isJointTracked(idx(name)) else { continue }
-            let p = pos(name)
+        for (name, color) in jointColors {
+            guard let p = pos(name) else { continue }
             let sphere = SCNSphere(radius: 0.015)
-            sphere.firstMaterial?.diffuse.contents = jointColors[name] ?? .white
+            sphere.firstMaterial?.diffuse.contents = color
             let node = SCNNode(geometry: sphere)
             node.position = SCNVector3(p.x, p.y, p.z)
             sceneView.scene.rootNode.addChildNode(node)
