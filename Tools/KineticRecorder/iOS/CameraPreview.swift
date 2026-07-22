@@ -1,20 +1,13 @@
 import SwiftUI
-import AVFoundation
+import ARKit
+import SceneKit
 
 struct CameraPreview: UIViewRepresentable {
-    let captureSession: AVCaptureSession
+    let sceneView: ARSCNView
 
-    func makeUIView(context: Context) -> UIView {
-        let view = UIView(frame: .zero)
-        let layer = AVCaptureVideoPreviewLayer(session: captureSession)
-        layer.videoGravity = .resizeAspectFill
-        view.layer.addSublayer(layer)
-        return view
+    func makeUIView(context: Context) -> ARSCNView {
+        sceneView
     }
 
-    func updateUIView(_ uiView: UIView, context: Context) {
-        guard let layer = uiView.layer.sublayers?.first as? AVCaptureVideoPreviewLayer else { return }
-        layer.session = captureSession
-        layer.frame = uiView.bounds
-    }
+    func updateUIView(_ view: ARSCNView, context: Context) {}
 }

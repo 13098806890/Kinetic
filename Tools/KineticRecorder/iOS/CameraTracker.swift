@@ -1,70 +1,75 @@
 import Foundation
-import AVFoundation
-import Vision
+import ARKit
+import SceneKit
 import Combine
 
 class CameraTracker: NSObject, ObservableObject {
-    let captureSession = AVCaptureSession()
-    private let videoOutput = AVCaptureVideoDataOutput()
-    private let sessionQueue = DispatchQueue(label: "camera.session.queue")
-    private let visionQueue = DispatchQueue(label: "camera.vision.queue")
+    let sceneView = ARSCNView()
+    private let arSession = ARSession()
     private var frames: [BodyPoseFrame] = []
     private var isRunning = false
+    private var skeletonNodes: [SCNNode] = []
 
-    var onFrameDetected: ((BodyPoseFrame) -> Void)?
+    @Published var currentPosition: AVCaptureDevice.Position = .front
 
     var isRecording: Bool { isRunning }
 
-    func startRecording() {
-        frames.removeAll()
-        sessionQueue.async { [weak self] in
-            self?.setupAndStartSession()
-        }
+    override init() {
+        super.init()
+        arSession.delegate = self
+        sceneView.session = arSession
+        sceneView.scene = SCNScene()
     }
 
-    private func setupAndStartSession() {
-        guard !isRunning else { return }
-        isRunning = true
-
-        if captureSession.isRunning { return }
-
-        guard let camera = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .front),
-              let input = try? AVCaptureDeviceInput(device: camera) else {
-            print("Camera unavailable")
-            isRunning = false
-            return
-        }
-
-        captureSession.beginConfiguration()
-        captureSession.sessionPreset = .high
-        if captureSession.canAddInput(input) {
-            captureSession.addInput(input)
-        }
-        videoOutput.setSampleBufferDelegate(self, queue: visionQueue)
-        videoOutput.alwaysDiscardsLateVideoFrames = true
-        if captureSession.canAddOutput(videoOutput) {
-            captureSession.addOutput(videoOutput)
-        }
-        captureSession.commitConfiguration()
-        captureSession.startRunning()
+    func startRecording() {
+        frames.removeAll()
+        Task { await requestCameraPermission() }
+        runSession()
     }
 
     func stopRecording() -> URL? {
-        sessionQueue.sync { [weak self] in
-            guard let self else { return }
-            self.captureSession.stopRunning()
-            self.isRunning = false
-        }
+        arSession.pause()
+        isRunning = false
+        clearSkeleton()
         guard !frames.isEmpty else { return nil }
 
         let session = RecordingSession(
-            id: UUID(),
-            startDate: Date(),
-            endDate: Date(),
-            deviceType: .iPhone,
-            formatVersion: 1
+            id: UUID(), startDate: Date(), endDate: Date(),
+            deviceType: .iPhone, formatVersion: 1
         )
         return writeToFile(session: session, frames: frames.map { .body($0) })
+    }
+
+    func switchCamera() {
+        arSession.pause()
+        isRunning = false
+        clearSkeleton()
+        frames.removeAll()
+
+        let newPosition: AVCaptureDevice.Position = currentPosition == .front ? .back : .front
+        currentPosition = newPosition
+        runSession()
+    }
+
+    private func requestCameraPermission() async {
+        let granted = await AVCaptureDevice.requestAccess(for: .video)
+        if !granted { print("Camera access denied") }
+    }
+
+    private func runSession() {
+        guard ARBodyTrackingConfiguration.isSupported else {
+            print("ARBodyTracking not supported on this device")
+            return
+        }
+        let config = ARBodyTrackingConfiguration()
+        config.isLightEstimationEnabled = false
+        arSession.run(config, options: [.resetTracking, .removeExistingAnchors])
+        isRunning = true
+    }
+
+    private func clearSkeleton() {
+        for node in skeletonNodes { node.removeFromParentNode() }
+        skeletonNodes.removeAll()
     }
 
     private func writeToFile(session: RecordingSession, frames: [CodableFrame]) -> URL? {
@@ -77,7 +82,6 @@ class CameraTracker: NSObject, ObservableObject {
             var lines: [String] = []
             let sessionData = try encoder.encode(session)
             lines.append(String(data: sessionData, encoding: .utf8)!)
-
             for frame in frames {
                 let line = try encoder.encode(frame)
                 lines.append(String(data: line, encoding: .utf8)!)
@@ -92,62 +96,129 @@ class CameraTracker: NSObject, ObservableObject {
     }
 }
 
-// MARK: - AVCaptureVideoDataOutputSampleBufferDelegate
+// MARK: - ARSessionDelegate
 
-extension CameraTracker: AVCaptureVideoDataOutputSampleBufferDelegate {
-    func captureOutput(_ output: AVCaptureOutput,
-                       didOutput sampleBuffer: CMSampleBuffer,
-                       from connection: AVCaptureConnection) {
-        guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
-
-        let request = VNDetectHumanBodyPoseRequest { [weak self] request, error in
-            guard let observations = request.results as? [VNHumanBodyPoseObservation],
-                  error == nil else { return }
-
-            for observation in observations {
-                let frame = self?.convertObservation(observation, timestamp: CACurrentMediaTime())
-                if let frame {
-                    self?.frames.append(frame)
-                    self?.onFrameDetected?(frame)
-                }
-            }
+extension CameraTracker: ARSessionDelegate {
+    func session(_ session: ARSession, didUpdate anchors: [ARAnchor]) {
+        guard isRunning else { return }
+        for anchor in anchors {
+            guard let bodyAnchor = anchor as? ARBodyAnchor else { continue }
+            updateBody(anchor: bodyAnchor)
         }
-
-        let handler = VNImageRequestHandler(cvPixelBuffer: pixelBuffer, options: [:])
-        try? handler.perform([request])
     }
 
-    private func convertObservation(_ observation: VNHumanBodyPoseObservation,
-                                    timestamp: TimeInterval) -> BodyPoseFrame {
-        let jointMap: [VNHumanBodyPoseObservation.JointName: JointName] = [
-            .nose: .head,
-            .neck: .neck,
-            .leftShoulder: .leftShoulder,
-            .leftElbow: .leftElbow,
-            .leftWrist: .leftWrist,
-            .rightShoulder: .rightShoulder,
-            .rightElbow: .rightElbow,
-            .rightWrist: .rightWrist,
-            .leftHip: .leftHip,
-            .leftKnee: .leftKnee,
-            .leftAnkle: .leftAnkle,
-            .rightHip: .rightHip,
-            .rightKnee: .rightKnee,
-            .rightAnkle: .rightAnkle,
-        ]
+    private func updateBody(anchor: ARBodyAnchor) {
+        let skeleton = anchor.skeleton
+        let timestamp = CACurrentMediaTime()
+        let def = skeleton.definition
+        let jointNames = skeleton.definition.jointNames
 
         var joints: [JointPosition] = []
-        for (visionJoint, ourJoint) in jointMap {
-            if let point = try? observation.recognizedPoint(visionJoint),
-               point.confidence > 0.3 {
-                joints.append(JointPosition(
-                    name: ourJoint,
-                    position: Vector3(x: point.x, y: point.y, z: 0),
-                    isTracked: true,
-                    confidence: point.confidence
-                ))
-            }
+        for i in 0..<jointNames.count {
+            let isTracked = skeleton.isJointTracked(i)
+            let t = skeleton.jointModelTransforms[i]
+            let pos = SIMD3<Float>(t.columns.3.x, t.columns.3.y, t.columns.3.z)
+            joints.append(JointPosition(
+                name: convertJoint(jointNames[i]),
+                position: Vector3(x: Double(pos.x), y: Double(pos.y), z: Double(pos.z)),
+                isTracked: isTracked,
+                confidence: isTracked ? 1 : 0
+            ))
         }
-        return BodyPoseFrame(timestamp: timestamp, joints: joints)
+
+        frames.append(BodyPoseFrame(timestamp: timestamp, joints: joints))
+        updateSkeletonNodes(anchor: anchor)
+    }
+
+    private func convertJoint(_ name: String) -> JointName {
+        switch name {
+        case ARSkeleton.JointName.head.rawValue: return .head
+        case ARSkeleton.JointName.neck.rawValue: return .neck
+        case ARSkeleton.JointName.spine.rawValue: return .spine
+        case ARSkeleton.JointName.root.rawValue: return .root
+        case ARSkeleton.JointName.leftShoulder.rawValue: return .leftShoulder
+        case ARSkeleton.JointName.leftArm.rawValue: return .leftElbow
+        case ARSkeleton.JointName.leftForearm.rawValue: return .leftWrist
+        case ARSkeleton.JointName.leftHand.rawValue: return .leftHand
+        case ARSkeleton.JointName.rightShoulder.rawValue: return .rightShoulder
+        case ARSkeleton.JointName.rightArm.rawValue: return .rightElbow
+        case ARSkeleton.JointName.rightForearm.rawValue: return .rightWrist
+        case ARSkeleton.JointName.rightHand.rawValue: return .rightHand
+        case ARSkeleton.JointName.leftHip.rawValue: return .leftHip
+        case ARSkeleton.JointName.leftLeg.rawValue: return .leftKnee
+        case ARSkeleton.JointName.leftFoot.rawValue: return .leftFoot
+        case ARSkeleton.JointName.rightHip.rawValue: return .rightHip
+        case ARSkeleton.JointName.rightLeg.rawValue: return .rightKnee
+        case ARSkeleton.JointName.rightFoot.rawValue: return .rightFoot
+        default: return .head
+        }
+    }
+}
+
+// MARK: - 3D Skeleton Rendering
+
+extension CameraTracker {
+    private func updateSkeletonNodes(anchor: ARBodyAnchor) {
+        clearSkeleton()
+        let skeleton = anchor.skeleton
+        let def = skeleton.definition
+
+        func idx(_ name: ARSkeleton.JointName) -> Int { def.index(for: name) }
+
+        typealias J = ARSkeleton.JointName
+
+        let bones: [(J, J, UIColor)] = [
+            (.neck, .head, .systemYellow),
+            (.leftShoulder, .neck, .systemOrange), (.rightShoulder, .neck, .systemOrange),
+            (.leftShoulder, .leftArm, .systemGreen), (.leftArm, .leftForearm, .systemGreen), (.leftForearm, .leftHand, .systemGreen),
+            (.rightShoulder, .rightArm, .systemBlue), (.rightArm, .rightForearm, .systemBlue), (.rightForearm, .rightHand, .systemBlue),
+            (.leftShoulder, .leftHip, .systemPurple), (.rightShoulder, .rightHip, .systemPurple),
+            (.spine, .root, .systemPurple),
+            (.leftHip, .leftLeg, .systemRed), (.leftLeg, .leftFoot, .systemRed),
+            (.rightHip, .rightLeg, .systemTeal), (.rightLeg, .rightFoot, .systemTeal),
+        ]
+
+        let jointColors: [J: UIColor] = [
+            .head: .systemYellow, .neck: .systemYellow,
+            .leftShoulder: .systemOrange, .leftArm: .systemGreen, .leftForearm: .systemGreen, .leftHand: .systemGreen,
+            .rightShoulder: .systemOrange, .rightArm: .systemBlue, .rightForearm: .systemBlue, .rightHand: .systemBlue,
+            .root: .systemPurple, .spine: .systemPurple,
+            .leftHip: .systemPurple, .leftLeg: .systemRed, .leftFoot: .systemRed,
+            .rightHip: .systemPurple, .rightLeg: .systemTeal, .rightFoot: .systemTeal,
+        ]
+
+        func pos(_ joint: J) -> SIMD3<Float> {
+            let t = skeleton.jointModelTransforms[idx(joint)]
+            return SIMD3(t.columns.3.x, t.columns.3.y, t.columns.3.z)
+        }
+
+        for (from, to, color) in bones {
+            guard skeleton.isJointTracked(idx(from)), skeleton.isJointTracked(idx(to)) else { continue }
+            let a = pos(from), b = pos(to)
+            let mid = SCNVector3((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2)
+            let length = simd_distance(a, b)
+
+            let cylinder = SCNCylinder(radius: 0.008, height: CGFloat(length))
+            cylinder.firstMaterial?.diffuse.contents = color
+            cylinder.firstMaterial?.isDoubleSided = true
+
+            let node = SCNNode(geometry: cylinder)
+            node.position = mid
+            node.look(at: SCNVector3(b.x, b.y, b.z))
+
+            sceneView.scene.rootNode.addChildNode(node)
+            skeletonNodes.append(node)
+        }
+
+        for name in jointColors.keys {
+            guard skeleton.isJointTracked(idx(name)) else { continue }
+            let p = pos(name)
+            let sphere = SCNSphere(radius: 0.015)
+            sphere.firstMaterial?.diffuse.contents = jointColors[name] ?? .white
+            let node = SCNNode(geometry: sphere)
+            node.position = SCNVector3(p.x, p.y, p.z)
+            sceneView.scene.rootNode.addChildNode(node)
+            skeletonNodes.append(node)
+        }
     }
 }

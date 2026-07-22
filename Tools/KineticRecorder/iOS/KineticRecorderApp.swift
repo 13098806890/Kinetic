@@ -10,7 +10,7 @@ struct KineticRecorderApp: App {
     var body: some Scene {
         WindowGroup {
             ZStack(alignment: .bottom) {
-                CameraPreview(captureSession: tracker.captureSession)
+                CameraPreview(sceneView: tracker.sceneView)
                     .ignoresSafeArea()
                     .overlay(alignment: .top) {
                         Text(status)
@@ -36,6 +36,14 @@ struct KineticRecorderApp: App {
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(isRecording ? .red : .blue)
+                    .controlSize(.large)
+
+                    Button {
+                        tracker.switchCamera()
+                    } label: {
+                        Image(systemName: "arrow.triangle.2.circlepath.camera")
+                    }
+                    .buttonStyle(.bordered)
                     .controlSize(.large)
 
                     if let url = recordedFileURL {

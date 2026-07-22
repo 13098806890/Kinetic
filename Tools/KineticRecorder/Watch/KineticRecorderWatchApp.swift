@@ -20,7 +20,7 @@ struct KineticRecorderWatchApp: App {
                 Button(isRecording ? "Stop" : "Record") {
                     if isRecording {
                         recordedFileURL = collector.stopRecording()
-                        status = recordedFileURL.map { "Saved" } ?? "No data"
+                        status = recordedFileURL != nil ? "Saved" : "No data"
                     } else {
                         recordedFileURL = nil
                         collector.startRecording()
