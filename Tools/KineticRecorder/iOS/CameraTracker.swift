@@ -202,7 +202,7 @@ extension CameraTracker {
 
             let node = SCNNode(geometry: cylinder)
             node.position = mid
-            node.look(at: SCNVector3(b.x, b.y, b.z))
+            node.simdOrientation = simd_quatf(from: .init(0, 1, 0), to: simd_normalize(b - a))
 
             sceneView.scene.rootNode.addChildNode(node)
             skeletonNodes.append(node)
