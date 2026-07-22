@@ -40,17 +40,6 @@ class CameraTracker: NSObject, ObservableObject {
         return writeToFile(session: session, frames: frames.map { .body($0) })
     }
 
-    func switchCamera() {
-        arSession.pause()
-        isRunning = false
-        clearSkeleton()
-        frames.removeAll()
-
-        let newPosition: AVCaptureDevice.Position = currentPosition == .front ? .back : .front
-        currentPosition = newPosition
-        runSession()
-    }
-
     private func requestCameraPermission() async {
         let granted = await AVCaptureDevice.requestAccess(for: .video)
         if !granted { print("Camera access denied") }

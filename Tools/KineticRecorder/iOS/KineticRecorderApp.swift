@@ -38,14 +38,6 @@ struct KineticRecorderApp: App {
                     .tint(isRecording ? .red : .blue)
                     .controlSize(.large)
 
-                    Button {
-                        tracker.switchCamera()
-                    } label: {
-                        Image(systemName: "arrow.triangle.2.circlepath.camera")
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.large)
-
                     if let url = recordedFileURL {
                         ShareLink(item: url) {
                             Image(systemName: "square.and.arrow.up")
