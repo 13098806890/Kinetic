@@ -112,10 +112,6 @@ extension CameraTracker: ARSessionDelegate {
         let timestamp = CACurrentMediaTime()
         let jointNames = skeleton.definition.jointNames
 
-        if frames.isEmpty {
-            print("ARKit joint names: \(jointNames)")
-        }
-
         var joints: [JointPosition] = []
         for i in 0..<jointNames.count {
             let isTracked = skeleton.isJointTracked(i)
@@ -135,24 +131,24 @@ extension CameraTracker: ARSessionDelegate {
 
     private func convertJoint(_ name: String) -> JointName {
         switch name {
-        case "head": return .head
-        case "neck": return .neck
-        case "spine": return .spine
+        case "head_joint": return .head
+        case "neck_1_joint": return .neck
+        case "spine_3_joint": return .spine
         case "root": return .root
-        case "left_shoulder": return .leftShoulder
-        case "left_arm": return .leftElbow
-        case "left_forearm": return .leftWrist
-        case "left_hand": return .leftHand
-        case "right_shoulder": return .rightShoulder
-        case "right_arm": return .rightElbow
-        case "right_forearm": return .rightWrist
-        case "right_hand": return .rightHand
-        case "left_hip": return .leftHip
-        case "left_leg": return .leftKnee
-        case "left_foot": return .leftFoot
-        case "right_hip": return .rightHip
-        case "right_leg": return .rightKnee
-        case "right_foot": return .rightFoot
+        case "left_shoulder_1_joint": return .leftShoulder
+        case "left_arm_joint": return .leftElbow
+        case "left_forearm_joint": return .leftWrist
+        case "left_hand_joint": return .leftHand
+        case "right_shoulder_1_joint": return .rightShoulder
+        case "right_arm_joint": return .rightElbow
+        case "right_forearm_joint": return .rightWrist
+        case "right_hand_joint": return .rightHand
+        case "left_upLeg_joint": return .leftHip
+        case "left_leg_joint": return .leftKnee
+        case "left_foot_joint": return .leftFoot
+        case "right_upLeg_joint": return .rightHip
+        case "right_leg_joint": return .rightKnee
+        case "right_foot_joint": return .rightFoot
         default: return .head
         }
     }
@@ -175,31 +171,31 @@ extension CameraTracker {
 
         struct Bone { let from, to: String; let color: UIColor }
         let bones: [Bone] = [
-            Bone(from: "neck", to: "head", color: .systemYellow),
-            Bone(from: "left_shoulder", to: "neck", color: .systemOrange),
-            Bone(from: "right_shoulder", to: "neck", color: .systemOrange),
-            Bone(from: "left_shoulder", to: "left_arm", color: .systemGreen),
-            Bone(from: "left_arm", to: "left_forearm", color: .systemGreen),
-            Bone(from: "left_forearm", to: "left_hand", color: .systemGreen),
-            Bone(from: "right_shoulder", to: "right_arm", color: .systemBlue),
-            Bone(from: "right_arm", to: "right_forearm", color: .systemBlue),
-            Bone(from: "right_forearm", to: "right_hand", color: .systemBlue),
-            Bone(from: "left_shoulder", to: "left_hip", color: .systemPurple),
-            Bone(from: "right_shoulder", to: "right_hip", color: .systemPurple),
-            Bone(from: "spine", to: "root", color: .systemPurple),
-            Bone(from: "left_hip", to: "left_leg", color: .systemRed),
-            Bone(from: "left_leg", to: "left_foot", color: .systemRed),
-            Bone(from: "right_hip", to: "right_leg", color: .systemTeal),
-            Bone(from: "right_leg", to: "right_foot", color: .systemTeal),
+            Bone(from: "neck_1_joint", to: "head_joint", color: .systemYellow),
+            Bone(from: "left_shoulder_1_joint", to: "neck_1_joint", color: .systemOrange),
+            Bone(from: "right_shoulder_1_joint", to: "neck_1_joint", color: .systemOrange),
+            Bone(from: "left_shoulder_1_joint", to: "left_arm_joint", color: .systemGreen),
+            Bone(from: "left_arm_joint", to: "left_forearm_joint", color: .systemGreen),
+            Bone(from: "left_forearm_joint", to: "left_hand_joint", color: .systemGreen),
+            Bone(from: "right_shoulder_1_joint", to: "right_arm_joint", color: .systemBlue),
+            Bone(from: "right_arm_joint", to: "right_forearm_joint", color: .systemBlue),
+            Bone(from: "right_forearm_joint", to: "right_hand_joint", color: .systemBlue),
+            Bone(from: "left_shoulder_1_joint", to: "left_upLeg_joint", color: .systemPurple),
+            Bone(from: "right_shoulder_1_joint", to: "right_upLeg_joint", color: .systemPurple),
+            Bone(from: "spine_3_joint", to: "root", color: .systemPurple),
+            Bone(from: "left_upLeg_joint", to: "left_leg_joint", color: .systemRed),
+            Bone(from: "left_leg_joint", to: "left_foot_joint", color: .systemRed),
+            Bone(from: "right_upLeg_joint", to: "right_leg_joint", color: .systemTeal),
+            Bone(from: "right_leg_joint", to: "right_foot_joint", color: .systemTeal),
         ]
 
         let jointColors: [String: UIColor] = [
-            "head": .systemYellow, "neck": .systemYellow,
-            "left_shoulder": .systemOrange, "left_arm": .systemGreen, "left_forearm": .systemGreen, "left_hand": .systemGreen,
-            "right_shoulder": .systemOrange, "right_arm": .systemBlue, "right_forearm": .systemBlue, "right_hand": .systemBlue,
-            "root": .systemPurple, "spine": .systemPurple,
-            "left_hip": .systemPurple, "left_leg": .systemRed, "left_foot": .systemRed,
-            "right_hip": .systemPurple, "right_leg": .systemTeal, "right_foot": .systemTeal,
+            "head_joint": .systemYellow, "neck_1_joint": .systemYellow,
+            "left_shoulder_1_joint": .systemOrange, "left_arm_joint": .systemGreen, "left_forearm_joint": .systemGreen, "left_hand_joint": .systemGreen,
+            "right_shoulder_1_joint": .systemOrange, "right_arm_joint": .systemBlue, "right_forearm_joint": .systemBlue, "right_hand_joint": .systemBlue,
+            "root": .systemPurple, "spine_3_joint": .systemPurple,
+            "left_upLeg_joint": .systemPurple, "left_leg_joint": .systemRed, "left_foot_joint": .systemRed,
+            "right_upLeg_joint": .systemPurple, "right_leg_joint": .systemTeal, "right_foot_joint": .systemTeal,
         ]
 
         for bone in bones {
