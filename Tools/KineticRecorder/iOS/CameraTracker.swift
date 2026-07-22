@@ -111,12 +111,14 @@ extension CameraTracker: ARSessionDelegate {
         let skeleton = anchor.skeleton
         let timestamp = CACurrentMediaTime()
         let jointNames = skeleton.definition.jointNames
+        let transforms = skeleton.jointModelTransforms
 
         var joints: [JointPosition] = []
         for i in 0..<jointNames.count {
             let isTracked = skeleton.isJointTracked(i)
-            let t = skeleton.jointModelTransforms[i]
-            let pos = SIMD3<Float>(t.columns.3.x, t.columns.3.y, t.columns.3.z)
+            let local = transforms[i]
+            let world = anchor.transform * local
+            let pos = SIMD3<Float>(world.columns.3.x, world.columns.3.y, world.columns.3.z)
             joints.append(JointPosition(
                 name: convertJoint(jointNames[i]),
                 position: Vector3(x: Double(pos.x), y: Double(pos.y), z: Double(pos.z)),
@@ -161,12 +163,14 @@ extension CameraTracker {
         clearSkeleton()
         let skeleton = anchor.skeleton
         let jointNames = skeleton.definition.jointNames
+        let rootTransforms = skeleton.jointModelTransforms
 
         func idx(_ name: String) -> Int? { jointNames.firstIndex(of: name) }
-        func pos(_ name: String) -> SIMD3<Float>? {
+        func worldPos(_ name: String) -> SIMD3<Float>? {
             guard let i = idx(name) else { return nil }
-            let t = skeleton.jointModelTransforms[i]
-            return SIMD3(t.columns.3.x, t.columns.3.y, t.columns.3.z)
+            let local = rootTransforms[i]
+            let world = anchor.transform * local
+            return SIMD3(world.columns.3.x, world.columns.3.y, world.columns.3.z)
         }
 
         struct Bone { let from, to: String; let color: UIColor }
@@ -199,7 +203,7 @@ extension CameraTracker {
         ]
 
         for bone in bones {
-            guard let a = pos(bone.from), let b = pos(bone.to) else { continue }
+            guard let a = worldPos(bone.from), let b = worldPos(bone.to) else { continue }
             let mid = SCNVector3((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2)
             let length = simd_distance(a, b)
 
@@ -216,7 +220,7 @@ extension CameraTracker {
         }
 
         for (name, color) in jointColors {
-            guard let p = pos(name) else { continue }
+            guard let p = worldPos(name) else { continue }
             let sphere = SCNSphere(radius: 0.015)
             sphere.firstMaterial?.diffuse.contents = color
             let node = SCNNode(geometry: sphere)
