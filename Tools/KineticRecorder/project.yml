@@ -1,0 +1,54 @@
+name: KineticRecorder
+options:
+  bundleIdPrefix: com.kinetic
+  deploymentTarget:
+    iOS: "17.0"
+    watchOS: "10.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+  configs:
+    debug:
+      DEVELOPMENT_TEAM: YOUR_TEAM_ID
+    release:
+      DEVELOPMENT_TEAM: YOUR_TEAM_ID
+
+targets:
+  KineticRecorder:
+    type: application
+    platform: iOS
+    sources:
+      - iOS
+      - Shared
+    settings:
+      base:
+        INFOPLIST_FILE: iOS/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.kinetic.recorder
+        SWIFTUI_ENABLE: "YES"
+        ENABLE_PREVIEWS: "YES"
+      configs:
+        debug:
+          DEVELOPMENT_TEAM: YOUR_TEAM_ID
+        release:
+          DEVELOPMENT_TEAM: YOUR_TEAM_ID
+
+  KineticRecorderWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - Watch
+      - Shared
+    settings:
+      base:
+        INFOPLIST_FILE: Watch/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.kinetic.recorder.watch
+        SWIFTUI_ENABLE: "YES"
+        ENABLE_PREVIEWS: "YES"
+      configs:
+        debug:
+          DEVELOPMENT_TEAM: YOUR_TEAM_ID
+        release:
+          DEVELOPMENT_TEAM: YOUR_TEAM_ID

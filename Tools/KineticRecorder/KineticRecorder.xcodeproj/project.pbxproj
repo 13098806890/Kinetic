@@ -1,0 +1,396 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1A5D5A1520C43CD1C0FC88E6 /* Math.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E6A7E46EB9795416AD74271 /* Math.swift */; };
+		29AE43647D6521CCBF16175F /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6891ACF88616542A2AAAEFB9 /* Models.swift */; };
+		41BEE5A06900D8E644D89E44 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6891ACF88616542A2AAAEFB9 /* Models.swift */; };
+		98512EAFE63DB35441448F7B /* CameraTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94893FAFE3398EFC2FE8D25E /* CameraTracker.swift */; };
+		9FF1661F1078A394B187F2CC /* Math.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E6A7E46EB9795416AD74271 /* Math.swift */; };
+		C7724A5E973ACA7C827AB312 /* MotionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78D58C497B986AF819C30A5 /* MotionManager.swift */; };
+		C812566C1189F3AAB66A1CCB /* KineticRecorderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 813D9B0C41825FDBDCF0068D /* KineticRecorderApp.swift */; };
+		D8C83274B21DE8FC6E11F412 /* KineticRecorderWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 839199ACA0CA275FB23F169B /* KineticRecorderWatchApp.swift */; };
+		F6A1F13B9B5217A4E3CA904E /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = A278D4DFDB2105011AB85220 /* CameraPreview.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		32319BCA3D0B7C0525858F3D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		38DF4C29BBC69F872816C403 /* KineticRecorderWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KineticRecorderWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6891ACF88616542A2AAAEFB9 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		813D9B0C41825FDBDCF0068D /* KineticRecorderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KineticRecorderApp.swift; sourceTree = "<group>"; };
+		839199ACA0CA275FB23F169B /* KineticRecorderWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KineticRecorderWatchApp.swift; sourceTree = "<group>"; };
+		94893FAFE3398EFC2FE8D25E /* CameraTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraTracker.swift; sourceTree = "<group>"; };
+		9E6A7E46EB9795416AD74271 /* Math.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Math.swift; sourceTree = "<group>"; };
+		A278D4DFDB2105011AB85220 /* CameraPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreview.swift; sourceTree = "<group>"; };
+		B78D58C497B986AF819C30A5 /* MotionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionManager.swift; sourceTree = "<group>"; };
+		B812CCD22EDD44C79C97BC17 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		BC09B2CB8EBDAD9511B43E06 /* KineticRecorder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KineticRecorder.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2280F20937E306B6B97C9762 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BC09B2CB8EBDAD9511B43E06 /* KineticRecorder.app */,
+				38DF4C29BBC69F872816C403 /* KineticRecorderWatch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3967FC8C8A60FD3699E9036C = {
+			isa = PBXGroup;
+			children = (
+				90406E4C5B6D056AC897EC03 /* iOS */,
+				906FE01DF8491F8E60CD90D5 /* Shared */,
+				5C42703F05467BDFB4878552 /* Watch */,
+				2280F20937E306B6B97C9762 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5C42703F05467BDFB4878552 /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				B812CCD22EDD44C79C97BC17 /* Info.plist */,
+				839199ACA0CA275FB23F169B /* KineticRecorderWatchApp.swift */,
+				B78D58C497B986AF819C30A5 /* MotionManager.swift */,
+			);
+			path = Watch;
+			sourceTree = "<group>";
+		};
+		90406E4C5B6D056AC897EC03 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				A278D4DFDB2105011AB85220 /* CameraPreview.swift */,
+				94893FAFE3398EFC2FE8D25E /* CameraTracker.swift */,
+				32319BCA3D0B7C0525858F3D /* Info.plist */,
+				813D9B0C41825FDBDCF0068D /* KineticRecorderApp.swift */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		906FE01DF8491F8E60CD90D5 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				9E6A7E46EB9795416AD74271 /* Math.swift */,
+				6891ACF88616542A2AAAEFB9 /* Models.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1D941842FF5F91788F6F92DC /* KineticRecorderWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 33A5377F027CDA27BDD0F78E /* Build configuration list for PBXNativeTarget "KineticRecorderWatch" */;
+			buildPhases = (
+				3435B5D186AE15F81F45DF05 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KineticRecorderWatch;
+			packageProductDependencies = (
+			);
+			productName = KineticRecorderWatch;
+			productReference = 38DF4C29BBC69F872816C403 /* KineticRecorderWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		562E81436715B16093EEFD5D /* KineticRecorder */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 27389CD725C2F13F0B4B8CBF /* Build configuration list for PBXNativeTarget "KineticRecorder" */;
+			buildPhases = (
+				B32D33BB1397362861D13792 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KineticRecorder;
+			packageProductDependencies = (
+			);
+			productName = KineticRecorder;
+			productReference = BC09B2CB8EBDAD9511B43E06 /* KineticRecorder.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		73171E30C4098EA0F5441CEB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = AF769A8D6A59D21D7198FA17 /* Build configuration list for PBXProject "KineticRecorder" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 3967FC8C8A60FD3699E9036C;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2280F20937E306B6B97C9762 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				562E81436715B16093EEFD5D /* KineticRecorder */,
+				1D941842FF5F91788F6F92DC /* KineticRecorderWatch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3435B5D186AE15F81F45DF05 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D8C83274B21DE8FC6E11F412 /* KineticRecorderWatchApp.swift in Sources */,
+				9FF1661F1078A394B187F2CC /* Math.swift in Sources */,
+				41BEE5A06900D8E644D89E44 /* Models.swift in Sources */,
+				C7724A5E973ACA7C827AB312 /* MotionManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B32D33BB1397362861D13792 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F6A1F13B9B5217A4E3CA904E /* CameraPreview.swift in Sources */,
+				98512EAFE63DB35441448F7B /* CameraTracker.swift in Sources */,
+				C812566C1189F3AAB66A1CCB /* KineticRecorderApp.swift in Sources */,
+				1A5D5A1520C43CD1C0FC88E6 /* Math.swift in Sources */,
+				29AE43647D6521CCBF16175F /* Models.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		122BFFFA3BCEE8EA2E596BBF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Watch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kinetic.recorder.watch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFTUI_ENABLE = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		1B7CE3C9FFE2EEF6E66A6E01 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Watch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kinetic.recorder.watch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFTUI_ENABLE = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		443B9735E6CDD60097A29E7A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = 86AC9J72SZ;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.kinetic.recorder;
+				SDKROOT = iphoneos;
+				SWIFTUI_ENABLE = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6EAFF7032B74325FF8D5D164 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		AB070462D0FAF44BF1DD9030 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		D1AAE4A2675D8EFD8F5812F7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = 86AC9J72SZ;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.kinetic.recorder;
+				SDKROOT = iphoneos;
+				SWIFTUI_ENABLE = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		27389CD725C2F13F0B4B8CBF /* Build configuration list for PBXNativeTarget "KineticRecorder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				443B9735E6CDD60097A29E7A /* Debug */,
+				D1AAE4A2675D8EFD8F5812F7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		33A5377F027CDA27BDD0F78E /* Build configuration list for PBXNativeTarget "KineticRecorderWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1B7CE3C9FFE2EEF6E66A6E01 /* Debug */,
+				122BFFFA3BCEE8EA2E596BBF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AF769A8D6A59D21D7198FA17 /* Build configuration list for PBXProject "KineticRecorder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6EAFF7032B74325FF8D5D164 /* Debug */,
+				AB070462D0FAF44BF1DD9030 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 73171E30C4098EA0F5441CEB /* Project object */;
+}

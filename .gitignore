@@ -1,6 +1,8 @@
 .DS_Store
 *.xcworkspace
+xcuserdata/
 *.xcuserdata
 Pods/
 DerivedData/
 build/
+*.app
