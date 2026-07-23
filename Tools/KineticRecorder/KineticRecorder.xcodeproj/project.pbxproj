@@ -179,11 +179,13 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COPY_PHASE_STRIP = NO;
 				DEVELOPMENT_TEAM = 86AC9J72SZ;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = Watch/Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kinetic.recorder.watch;
 				SDKROOT = watchos;
+				STRIP_INSTALLED_PRODUCT = NO;
 				SKIP_INSTALL = YES;
 				SWIFTUI_ENABLE = YES;
 				TARGETED_DEVICE_FAMILY = 4;
@@ -194,11 +196,13 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COPY_PHASE_STRIP = NO;
 				DEVELOPMENT_TEAM = 86AC9J72SZ;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = Watch/Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kinetic.recorder.watch;
 				SDKROOT = watchos;
+				STRIP_INSTALLED_PRODUCT = NO;
 				SKIP_INSTALL = YES;
 				SWIFTUI_ENABLE = YES;
 				TARGETED_DEVICE_FAMILY = 4;
