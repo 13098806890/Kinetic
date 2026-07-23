@@ -21,20 +21,6 @@
                ReferencedContainer = "container:KineticRecorder.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
-            buildForRunning = "YES"
-            buildForProfiling = "YES"
-            buildForArchiving = "YES"
-            buildForAnalyzing = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "1D941842FF5F91788F6F92DC"
-               BuildableName = "KineticRecorderWatch.app"
-               BlueprintName = "KineticRecorderWatch"
-               ReferencedContainer = "container:KineticRecorder.xcodeproj">
-            </BuildableReference>
-         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -89,5 +75,5 @@
    <ArchiveAction
       buildConfiguration = "Release"
       revealArchiveInOrganizer = "YES">
-   </ArchiveAction>
+    </ArchiveAction>
 </Scheme>
