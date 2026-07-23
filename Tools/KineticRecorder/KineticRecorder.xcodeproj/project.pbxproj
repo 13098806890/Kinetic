@@ -16,7 +16,22 @@
 		C812566C1189F3AAB66A1CCB /* KineticRecorderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 813D9B0C41825FDBDCF0068D /* KineticRecorderApp.swift */; };
 		D8C83274B21DE8FC6E11F412 /* KineticRecorderWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 839199ACA0CA275FB23F169B /* KineticRecorderWatchApp.swift */; };
 		F6A1F13B9B5217A4E3CA904E /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = A278D4DFDB2105011AB85220 /* CameraPreview.swift */; };
+		EMBED_WATCH_FILE /* KineticRecorderWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 38DF4C29BBC69F872816C403 /* KineticRecorderWatch.app */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		EMBED_WATCH_PHASE /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				EMBED_WATCH_FILE /* KineticRecorderWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		32319BCA3D0B7C0525858F3D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -107,6 +122,7 @@
 			buildConfigurationList = 27389CD725C2F13F0B4B8CBF /* Build configuration list for PBXNativeTarget "KineticRecorder" */;
 			buildPhases = (
 				B32D33BB1397362861D13792 /* Sources */,
+				EMBED_WATCH_PHASE /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
@@ -204,6 +220,7 @@
 				INFOPLIST_FILE = Watch/Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kinetic.recorder.watch;
 				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
 				SWIFTUI_ENABLE = YES;
 				TARGETED_DEVICE_FAMILY = 4;
 			};
@@ -218,6 +235,7 @@
 				INFOPLIST_FILE = Watch/Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kinetic.recorder.watch;
 				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
 				SWIFTUI_ENABLE = YES;
 				TARGETED_DEVICE_FAMILY = 4;
 			};
