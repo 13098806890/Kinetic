@@ -15,7 +15,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "1D941842FF5F91788F6F92DC"
+               BlueprintIdentifier = "302F112B30125E4700997CE4"
                BuildableName = "KineticRecorderWatch.app"
                BlueprintName = "KineticRecorderWatch"
                ReferencedContainer = "container:KineticRecorder.xcodeproj">
@@ -44,7 +44,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1D941842FF5F91788F6F92DC"
+            BlueprintIdentifier = "302F112B30125E4700997CE4"
             BuildableName = "KineticRecorderWatch.app"
             BlueprintName = "KineticRecorderWatch"
             ReferencedContainer = "container:KineticRecorder.xcodeproj">
@@ -61,7 +61,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1D941842FF5F91788F6F92DC"
+            BlueprintIdentifier = "302F112B30125E4700997CE4"
             BuildableName = "KineticRecorderWatch.app"
             BlueprintName = "KineticRecorderWatch"
             ReferencedContainer = "container:KineticRecorder.xcodeproj">
