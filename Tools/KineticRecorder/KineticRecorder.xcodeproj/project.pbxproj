@@ -111,6 +111,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				P1_TARGET_DEP_001 /* PBXTargetDependency */,
 			);
 			name = KineticRecorder;
 			packageProductDependencies = (
@@ -174,6 +175,25 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXContainerItemProxy section */
+		P1_CONTAINER_PROXY_001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 73171E30C4098EA0F5441CEB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1D941842FF5F91788F6F92DC /* KineticRecorderWatch */;
+			remoteInfo = KineticRecorderWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		P1_TARGET_DEP_001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = KineticRecorderWatch;
+			target = 1D941842FF5F91788F6F92DC /* KineticRecorderWatch */;
+			targetProxy = P1_CONTAINER_PROXY_001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
 		122BFFFA3BCEE8EA2E596BBF /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -184,7 +204,6 @@
 				INFOPLIST_FILE = Watch/Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kinetic.recorder.watch;
 				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
 				SWIFTUI_ENABLE = YES;
 				TARGETED_DEVICE_FAMILY = 4;
 			};
@@ -199,7 +218,6 @@
 				INFOPLIST_FILE = Watch/Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kinetic.recorder.watch;
 				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
 				SWIFTUI_ENABLE = YES;
 				TARGETED_DEVICE_FAMILY = 4;
 			};
