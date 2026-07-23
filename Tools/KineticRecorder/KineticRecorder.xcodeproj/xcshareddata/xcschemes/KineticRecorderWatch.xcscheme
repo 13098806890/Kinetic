@@ -21,20 +21,6 @@
                ReferencedContainer = "container:KineticRecorder.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
-            buildForRunning = "YES"
-            buildForProfiling = "YES"
-            buildForArchiving = "YES"
-            buildForAnalyzing = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "562E81436715B16093EEFD5D"
-               BuildableName = "KineticRecorder.app"
-               BlueprintName = "KineticRecorder"
-               ReferencedContainer = "container:KineticRecorder.xcodeproj">
-            </BuildableReference>
-         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction

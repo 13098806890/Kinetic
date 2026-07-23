@@ -22,6 +22,8 @@
     <array>
         <string>UIInterfaceOrientationPortrait</string>
     </array>
+    <key>WKApplication</key>
+    <true/>
     <key>WKCompanionAppBundleIdentifier</key>
     <string>com.kinetic.recorder</string>
 </dict>
