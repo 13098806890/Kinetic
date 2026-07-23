@@ -195,6 +195,7 @@
 		1B7CE3C9FFE2EEF6E66A6E01 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = arm64;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COPY_PHASE_STRIP = NO;
 				DEVELOPMENT_TEAM = 86AC9J72SZ;
@@ -202,8 +203,6 @@
 				INFOPLIST_FILE = Watch/Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kinetic.recorder.watch;
 				SDKROOT = watchos;
-				STRIP_INSTALLED_PRODUCT = NO;
-				SKIP_INSTALL = YES;
 				SWIFTUI_ENABLE = YES;
 				TARGETED_DEVICE_FAMILY = 4;
 			};
