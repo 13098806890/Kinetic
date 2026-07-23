@@ -100,7 +100,7 @@
 			);
 			productName = KineticRecorderWatch;
 			productReference = 38DF4C29BBC69F872816C403 /* KineticRecorderWatch.app */;
-			productType = "com.apple.product-type.application";
+			productType = "com.apple.product-type.application.watchapp2";
 		};
 		562E81436715B16093EEFD5D /* KineticRecorder */ = {
 			isa = PBXNativeTarget;
