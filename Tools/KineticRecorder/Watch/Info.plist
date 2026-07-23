@@ -24,7 +24,5 @@
     </array>
     <key>WKCompanionAppBundleIdentifier</key>
     <string>com.kinetic.recorder</string>
-    <key>WKWatchKitApp</key>
-    <true/>
 </dict>
 </plist>
