@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		085AAB547B569F6656CBE1DE /* WatchDataPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49893EE69D6C8D48EDBD5C6B /* WatchDataPlayer.swift */; };
 		1A5D5A1520C43CD1C0FC88E6 /* Math.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E6A7E46EB9795416AD74271 /* Math.swift */; };
 		29AE43647D6521CCBF16175F /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6891ACF88616542A2AAAEFB9 /* Models.swift */; };
 		302F113630125E4900997CE4 /* KineticRecorderWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 302F112C30125E4700997CE4 /* KineticRecorderWatch.app */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -17,6 +18,7 @@
 		AABBCCDDEEFF001122334402 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6891ACF88616542A2AAAEFB9 /* Models.swift */; };
 		BF2768D2E02DB45048590A0A /* RecordingWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87C148BE41BB207F86FB2F01 /* RecordingWriter.swift */; };
 		BF40731AFE8D81CD0649C856 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4DAE370B480E186EBA65B579 /* Assets.xcassets */; };
+		C2BAD3B8E458EE1022DE907F /* Watch3DView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6253CA8C0ECBABCA31780BC /* Watch3DView.swift */; };
 		C812566C1189F3AAB66A1CCB /* KineticRecorderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 813D9B0C41825FDBDCF0068D /* KineticRecorderApp.swift */; };
 		F6A1F13B9B5217A4E3CA904E /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = A278D4DFDB2105011AB85220 /* CameraPreview.swift */; };
 /* End PBXBuildFile section */
@@ -48,6 +50,7 @@
 /* Begin PBXFileReference section */
 		302F112C30125E4700997CE4 /* KineticRecorderWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KineticRecorderWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		32319BCA3D0B7C0525858F3D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		49893EE69D6C8D48EDBD5C6B /* WatchDataPlayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchDataPlayer.swift; sourceTree = "<group>"; };
 		4DAE370B480E186EBA65B579 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		6891ACF88616542A2AAAEFB9 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		813D9B0C41825FDBDCF0068D /* KineticRecorderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KineticRecorderApp.swift; sourceTree = "<group>"; };
@@ -56,6 +59,7 @@
 		9E6A7E46EB9795416AD74271 /* Math.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Math.swift; sourceTree = "<group>"; };
 		A278D4DFDB2105011AB85220 /* CameraPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreview.swift; sourceTree = "<group>"; };
 		BC09B2CB8EBDAD9511B43E06 /* KineticRecorder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KineticRecorder.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E6253CA8C0ECBABCA31780BC /* Watch3DView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Watch3DView.swift; sourceTree = "<group>"; };
 		FC68DC4D91B6879276B448C9 /* WatchDataReceiver.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchDataReceiver.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -116,6 +120,8 @@
 				813D9B0C41825FDBDCF0068D /* KineticRecorderApp.swift */,
 				4DAE370B480E186EBA65B579 /* Assets.xcassets */,
 				FC68DC4D91B6879276B448C9 /* WatchDataReceiver.swift */,
+				49893EE69D6C8D48EDBD5C6B /* WatchDataPlayer.swift */,
+				E6253CA8C0ECBABCA31780BC /* Watch3DView.swift */,
 			);
 			path = iOS;
 			sourceTree = "<group>";
@@ -246,6 +252,8 @@
 				29AE43647D6521CCBF16175F /* Models.swift in Sources */,
 				BF2768D2E02DB45048590A0A /* RecordingWriter.swift in Sources */,
 				8F125AF22E8A28D1EFDEEBCD /* WatchDataReceiver.swift in Sources */,
+				085AAB547B569F6656CBE1DE /* WatchDataPlayer.swift in Sources */,
+				C2BAD3B8E458EE1022DE907F /* Watch3DView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -9,7 +9,10 @@ enum RecordingWriter {
         case .iPhone: prefix = "kinetic_vision"
         }
 
-        let filename = "\(prefix)_\(session.id.uuidString.prefix(8)).jsonl"
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyyMMdd_HHmmss"
+        let ts = formatter.string(from: session.startDate)
+        let filename = "\(prefix)_\(ts).jsonl"
         let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
         let url = dir.appendingPathComponent(filename)
         let encoder = JSONEncoder()

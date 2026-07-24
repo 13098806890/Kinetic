@@ -20,6 +20,7 @@ class MotionDataCollector: ObservableObject {
     private let queue = OperationQueue()
     private let lock = NSLock()
     private var frames: [WristMotionData] = []
+    private var recordingStartDate = Date()
 
     var onFrameCollected: ((WristMotionData) -> Void)?
 
@@ -29,6 +30,8 @@ class MotionDataCollector: ObservableObject {
         lock.lock()
         frames.removeAll()
         lock.unlock()
+
+        recordingStartDate = Date()
 
         guard motionManager.isDeviceMotionAvailable else {
             print("Device motion not available")
@@ -59,7 +62,7 @@ class MotionDataCollector: ObservableObject {
 
         let session = RecordingSession(
             id: UUID(),
-            startDate: Date(),
+            startDate: recordingStartDate,
             endDate: Date(),
             deviceType: .appleWatch,
             formatVersion: 1

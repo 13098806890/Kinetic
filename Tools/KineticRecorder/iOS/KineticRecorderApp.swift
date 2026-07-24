@@ -8,6 +8,7 @@ struct KineticRecorderApp: App {
     @State private var status = "Ready"
     @State private var showList = false
     @State private var selectedTab: RecordingTab = .iphone
+    @State private var selectedWatchFile: URL?
 
     enum RecordingTab: String, CaseIterable {
         case iphone = "iPhone"
@@ -83,8 +84,24 @@ struct KineticRecorderApp: App {
                     status = "Received Watch recording"
                 }
             }
-            .onChange(of: selectedTab) { _ in
+            .onChange(of: selectedTab) {
                 watchReceiver.loadFiles()
+            }
+            .fullScreenCover(isPresented: .init(
+                get: { selectedWatchFile != nil },
+                set: { if !$0 { selectedWatchFile = nil } }
+            )) {
+                if let url = selectedWatchFile {
+                    WatchMotionView(fileURL: url)
+                        .overlay(alignment: .topLeading) {
+                            Button(action: { selectedWatchFile = nil }) {
+                                Image(systemName: "xmark.circle.fill")
+                                    .font(.title)
+                                    .foregroundColor(.white)
+                                    .padding()
+                            }
+                        }
+                }
             }
         }
     }
@@ -98,19 +115,30 @@ struct KineticRecorderApp: App {
 
         return List {
             ForEach(all, id: \.self) { url in
-                HStack {
-                    VStack(alignment: .leading) {
-                        Text(url.lastPathComponent).font(.caption).lineLimit(1)
-                        if let size = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize {
-                            Text("\(size / 1000) KB").font(.caption2).foregroundColor(.secondary)
+                let isWatch = url.lastPathComponent.hasPrefix("kinetic_watch")
+                Button {
+                    if isWatch {
+                        selectedWatchFile = url
+                    }
+                } label: {
+                    HStack {
+                        VStack(alignment: .leading) {
+                            Text(url.lastPathComponent).font(.caption).lineLimit(1)
+                            if let time = timeFromFilename(url.lastPathComponent) {
+                                Text(time).font(.caption2).foregroundColor(.secondary)
+                            }
                         }
+                        Spacer()
+                        if isWatch {
+                            Image(systemName: "play.rectangle")
+                                .foregroundColor(.blue)
+                        }
+                        ShareLink(item: url) {
+                            Image(systemName: "square.and.arrow.up")
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
                     }
-                    Spacer()
-                    ShareLink(item: url) {
-                        Image(systemName: "square.and.arrow.up")
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
                 }
                 .swipeActions(edge: .trailing) {
                     Button("Delete", role: .destructive) {
@@ -120,5 +148,14 @@ struct KineticRecorderApp: App {
             }
         }
         .listStyle(.plain)
+    }
+
+    private func timeFromFilename(_ name: String) -> String? {
+        let parts = name.replacingOccurrences(of: ".jsonl", with: "").components(separatedBy: "_")
+        guard parts.count == 4 else { return nil }
+        let date = parts[2], time = parts[3]
+        guard time.count == 6 else { return nil }
+        let h = time.prefix(2), m = time.dropFirst(2).prefix(2), s = time.dropFirst(4)
+        return "\(date.prefix(4))/\(date.dropFirst(4).prefix(2))/\(date.dropFirst(6)) \(h):\(m):\(s)"
     }
 }
