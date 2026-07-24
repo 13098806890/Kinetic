@@ -3,16 +3,31 @@ import SwiftUI
 @main
 struct KineticRecorderApp: App {
     @StateObject private var tracker = CameraTracker()
+    @StateObject private var watchReceiver = WatchDataReceiver()
     @State private var isRecording = false
     @State private var status = "Ready"
-    @State private var recordings: [URL] = []
     @State private var showList = false
+    @State private var selectedTab: RecordingTab = .iphone
+
+    enum RecordingTab: String, CaseIterable {
+        case iphone = "iPhone"
+        case watch = "Watch"
+        case all = "All"
+
+        func matches(_ filename: String) -> Bool {
+            switch self {
+            case .iphone: return filename.hasPrefix("kinetic_vision")
+            case .watch:  return filename.hasPrefix("kinetic_watch")
+            case .all:    return true
+            }
+        }
+    }
 
     var body: some Scene {
         WindowGroup {
             ZStack(alignment: .bottom) {
                 if showList {
-                    RecordingListView(recordings: $recordings)
+                    recordingListView
                 } else {
                     CameraPreview(sceneView: tracker.sceneView)
                         .ignoresSafeArea()
@@ -26,51 +41,63 @@ struct KineticRecorderApp: App {
                         }
                 }
 
-                HStack(spacing: 40) {
-                    Button(showList ? "Camera" : "List") {
-                        showList.toggle()
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.large)
-
-                    if !showList {
-                        Button(isRecording ? "Stop" : "Record") {
-                            if isRecording {
-                                let url = tracker.stopRecording()
-                                status = url.map { "Saved \($0.lastPathComponent)" } ?? "No data"
-                                loadRecordings()
-                            } else {
-                                tracker.startRecording()
-                                status = "Recording..."
+                VStack(spacing: 8) {
+                    if showList {
+                        Picker("Source", selection: $selectedTab) {
+                            ForEach(RecordingTab.allCases, id: \.self) { tab in
+                                Text(tab.rawValue).tag(tab)
                             }
-                            isRecording.toggle()
                         }
-                        .buttonStyle(.borderedProminent)
-                        .tint(isRecording ? .red : .blue)
+                        .pickerStyle(.segmented)
+                        .padding(.horizontal)
+                    }
+
+                    HStack(spacing: 30) {
+                        Button(showList ? "Camera" : "List") {
+                            showList.toggle()
+                        }
+                        .buttonStyle(.bordered)
                         .controlSize(.large)
+
+                        if !showList {
+                            Button(isRecording ? "Stop" : "Record") {
+                                if isRecording {
+                                    let url = tracker.stopRecording()
+                                    status = url.map { "Saved \($0.lastPathComponent)" } ?? "No data"
+                                } else {
+                                    tracker.startRecording()
+                                    status = "Recording..."
+                                }
+                                isRecording.toggle()
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .tint(isRecording ? .red : .blue)
+                            .controlSize(.large)
+                        }
                     }
                 }
-                .padding(.bottom, 40)
+                .padding(.bottom, 30)
             }
-            .task { loadRecordings() }
+            .onReceive(watchReceiver.$receivedFile) { url in
+                if url != nil {
+                    status = "Received Watch recording"
+                }
+            }
+            .onChange(of: selectedTab) { _ in
+                watchReceiver.loadFiles()
+            }
         }
     }
 
-    private func loadRecordings() {
+    private var recordingListView: some View {
         let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
-        let files = (try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: [.fileSizeKey]))
-            ?? []
-        recordings = files.filter { $0.pathExtension == "jsonl" }
+        let all = ((try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)) ?? [])
+            .filter { $0.pathExtension == "jsonl" }
+            .filter { selectedTab.matches($0.lastPathComponent) }
             .sorted { $0.lastPathComponent > $1.lastPathComponent }
-    }
-}
 
-struct RecordingListView: View {
-    @Binding var recordings: [URL]
-
-    var body: some View {
-        List {
-            ForEach(recordings, id: \.self) { url in
+        return List {
+            ForEach(all, id: \.self) { url in
                 HStack {
                     VStack(alignment: .leading) {
                         Text(url.lastPathComponent).font(.caption).lineLimit(1)
@@ -88,7 +115,6 @@ struct RecordingListView: View {
                 .swipeActions(edge: .trailing) {
                     Button("Delete", role: .destructive) {
                         try? FileManager.default.removeItem(at: url)
-                        recordings.removeAll { $0 == url }
                     }
                 }
             }
