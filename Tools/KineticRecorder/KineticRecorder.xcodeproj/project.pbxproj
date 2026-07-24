@@ -21,6 +21,16 @@
 		F6A1F13B9B5217A4E3CA904E /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = A278D4DFDB2105011AB85220 /* CameraPreview.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		24370049BE84172AF3882FD7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 73171E30C4098EA0F5441CEB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 302F112B30125E4700997CE4;
+			remoteInfo = KineticRecorderWatch;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXCopyFilesBuildPhase section */
 		302F113A30125E4900997CE4 /* Embed Watch Content */ = {
 			isa = PBXCopyFilesBuildPhase;
@@ -154,6 +164,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				E25867ECA46BD732A3BCCBF0 /* PBXTargetDependency */,
 			);
 			name = KineticRecorder;
 			productName = KineticRecorder;
@@ -239,6 +250,15 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E25867ECA46BD732A3BCCBF0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = KineticRecorderWatch;
+			target = 302F112B30125E4700997CE4 /* KineticRecorderWatch */;
+			targetProxy = 24370049BE84172AF3882FD7 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		302F113830125E4900997CE4 /* Debug */ = {
@@ -330,6 +350,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 86AC9J72SZ;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = iOS/Info.plist;
@@ -337,6 +359,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kinetic.recorder;
 				SDKROOT = iphoneos;
 				SWIFTUI_ENABLE = YES;
@@ -468,6 +491,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 86AC9J72SZ;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = iOS/Info.plist;
@@ -475,6 +500,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.kinetic.recorder;
 				SDKROOT = iphoneos;
 				SWIFTUI_ENABLE = YES;
