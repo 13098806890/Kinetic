@@ -17,7 +17,6 @@
 		F6A1F13B9B5217A4E3CA904E /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = A278D4DFDB2105011AB85220 /* CameraPreview.swift */; };
 /* End PBXBuildFile section */
 
-
 /* Begin PBXCopyFilesBuildPhase section */
 		302F113A30125E4900997CE4 /* Embed Watch Content */ = {
 			isa = PBXCopyFilesBuildPhase;
@@ -220,7 +219,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
-
 
 /* Begin XCBuildConfiguration section */
 		302F113830125E4900997CE4 /* Debug */ = {

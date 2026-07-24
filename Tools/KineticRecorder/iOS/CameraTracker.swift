@@ -37,7 +37,7 @@ class CameraTracker: NSObject, ObservableObject {
             id: UUID(), startDate: Date(), endDate: Date(),
             deviceType: .iPhone, formatVersion: 1
         )
-        return writeToFile(session: session, frames: frames.map { .body($0) })
+        return RecordingWriter.write(session: session, frames: frames.map { .body($0) })
     }
 
     private func requestCameraPermission() async {
@@ -59,29 +59,6 @@ class CameraTracker: NSObject, ObservableObject {
     private func clearSkeleton() {
         for node in skeletonNodes { node.removeFromParentNode() }
         skeletonNodes.removeAll()
-    }
-
-    private func writeToFile(session: RecordingSession, frames: [CodableFrame]) -> URL? {
-        let filename = "kinetic_vision_\(session.id.uuidString.prefix(8)).jsonl"
-        let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
-        let url = dir.appendingPathComponent(filename)
-        let encoder = JSONEncoder()
-
-        do {
-            var lines: [String] = []
-            let sessionData = try encoder.encode(session)
-            lines.append(String(data: sessionData, encoding: .utf8)!)
-            for frame in frames {
-                let line = try encoder.encode(frame)
-                lines.append(String(data: line, encoding: .utf8)!)
-            }
-            try lines.joined(separator: "\n").write(to: url, atomically: true, encoding: .utf8)
-            print("Saved \(frames.count) frames to \(url.lastPathComponent)")
-            return url
-        } catch {
-            print("Write failed: \(error)")
-            return nil
-        }
     }
 }
 

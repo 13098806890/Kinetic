@@ -18,6 +18,7 @@ extension CMDeviceMotion {
 class MotionDataCollector: ObservableObject {
     private let motionManager = CMMotionManager()
     private let queue = OperationQueue()
+    private let lock = NSLock()
     private var frames: [WristMotionData] = []
 
     var onFrameCollected: ((WristMotionData) -> Void)?
@@ -25,7 +26,10 @@ class MotionDataCollector: ObservableObject {
     var isRecording: Bool { motionManager.isDeviceMotionActive }
 
     func startRecording() {
+        lock.lock()
         frames.removeAll()
+        lock.unlock()
+
         guard motionManager.isDeviceMotionAvailable else {
             print("Device motion not available")
             return
@@ -37,14 +41,21 @@ class MotionDataCollector: ObservableObject {
                 return
             }
             let data = motion.wristMotionData
+            self.lock.lock()
             self.frames.append(data)
+            self.lock.unlock()
             self.onFrameCollected?(data)
         }
     }
 
     func stopRecording() -> URL? {
         motionManager.stopDeviceMotionUpdates()
-        guard !frames.isEmpty else { return nil }
+
+        lock.lock()
+        let captured = frames
+        lock.unlock()
+
+        guard !captured.isEmpty else { return nil }
 
         let session = RecordingSession(
             id: UUID(),
@@ -53,30 +64,6 @@ class MotionDataCollector: ObservableObject {
             deviceType: .appleWatch,
             formatVersion: 1
         )
-        return writeToFile(session: session, frames: frames.map { .wrist($0) })
-    }
-
-    private func writeToFile(session: RecordingSession, frames: [CodableFrame]) -> URL? {
-        let filename = "kinetic_watch_\(session.id.uuidString.prefix(8)).jsonl"
-        let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
-        let url = dir.appendingPathComponent(filename)
-        let encoder = JSONEncoder()
-
-        do {
-            var lines: [String] = []
-            let sessionData = try encoder.encode(session)
-            lines.append(String(data: sessionData, encoding: .utf8)!)
-
-            for frame in frames {
-                let line = try encoder.encode(frame)
-                lines.append(String(data: line, encoding: .utf8)!)
-            }
-            try lines.joined(separator: "\n").write(to: url, atomically: true, encoding: .utf8)
-            print("Saved \(frames.count) frames to \(url.lastPathComponent)")
-            return url
-        } catch {
-            print("Write failed: \(error)")
-            return nil
-        }
+        return RecordingWriter.write(session: session, frames: captured.map { .wrist($0) })
     }
 }
