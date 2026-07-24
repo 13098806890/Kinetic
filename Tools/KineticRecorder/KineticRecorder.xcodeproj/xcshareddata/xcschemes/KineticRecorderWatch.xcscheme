@@ -46,6 +46,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "302F112B30125E4700997CE4"
             BuildableName = "KineticRecorderWatch.app"
+            BlueprintName = "KineticRecorderWatch"
             ReferencedContainer = "container:KineticRecorder.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -62,6 +63,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "302F112B30125E4700997CE4"
             BuildableName = "KineticRecorderWatch.app"
+            BlueprintName = "KineticRecorderWatch"
             ReferencedContainer = "container:KineticRecorder.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
